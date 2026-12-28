@@ -367,6 +367,34 @@ button { font: inherit; }
   translate: -50% -50%;
 }
 .desktop-app-tile--trash { --dock-image-size: 109.9%; --dock-image-center-y: 48.1%; }
+.sample-label { display: block; width: fit-content; margin-bottom: 7px; color: var(--panel-accent); font-size: .72rem; font-weight: 760; }
+.profile-content { max-width: 670px; }
+.profile-hero {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2.4vw, 24px);
+  padding: clamp(13px, 2.5vw, 28px);
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  background: linear-gradient(120deg, var(--panel-active), var(--card));
+}
+.profile-avatar {
+  width: clamp(56px, 8vw, 88px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  flex: none;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--panel-accent);
+  color: var(--panel);
+  font-size: clamp(19px, 3vw, 32px);
+  font-weight: 780;
+  letter-spacing: -.05em;
+}
+.profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.profile-bio { margin: 0 0 14px; max-width: 56ch; line-height: 1.6; color: var(--panel-muted); }
+.profile-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .resume-content .button { margin-top: 20px; text-decoration: none; }
 .desktop-window--terminal .panel-body { background: #141b23; color: #bae8d4; }
 .portfolio-terminal, .portfolio-terminal input, .portfolio-terminal pre { font-family: inherit; font-size: 0.86rem; line-height: 1.6; }

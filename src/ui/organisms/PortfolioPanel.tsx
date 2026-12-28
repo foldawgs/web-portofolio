@@ -1,6 +1,6 @@
 import { useState, type AnimationEvent, type CSSProperties } from 'react';
-import { portfolioOwner, projects, type Project } from '../../features/portfolio/content';
-import { openProjects, usePortfolio } from '../../features/portfolio/navigation';
+import { projects, type Project } from '../../features/portfolio/content';
+import { openContact, openProjects, usePortfolio } from '../../features/portfolio/navigation';
 import { desktopApps, useDesktopWindow } from '../../features/portfolio/useDesktopWindow';
 import { Button } from '../atoms/Button';
 import { Badge } from '../atoms/Badge';
@@ -11,6 +11,7 @@ import { PortfolioTerminal } from './PortfolioTerminal';
 import { DesktopStatus } from '../molecules/DesktopStatus';
 import { useControlCenter } from '../../features/portfolio/useControlCenter';
 import { ExperiencePanel } from './ExperiencePanel';
+import { ProfilePanel } from './ProfilePanel';
 import { DesktopAppTile } from '../atoms/DesktopIcon';
 import { ContactPanel } from './ContactPanel';
 import { DesktopSearch } from './DesktopSearch';
@@ -94,17 +95,6 @@ function ProjectWindowContent({ project }: { project?: Project }) {
   </div>;
 }
 
-function Profile() {
-  return <article className="panel-heading info-panel">
-    <h1 id="profile-heading" tabIndex={-1}>Profile</h1>
-    <p>{portfolioOwner.bio}</p>
-    <div className="panel-links">
-      {portfolioOwner.email && <a href={`mailto:${portfolioOwner.email}`}>Email</a>}
-      {portfolioOwner.profileUrl && <a href={portfolioOwner.profileUrl} target="_blank" rel="noopener noreferrer">Profile ?</a>}
-    </div>
-  </article>;
-}
-
 function Resume() {
   return <article className="panel-heading resume-content">
     <h1>Resume</h1>
@@ -146,7 +136,7 @@ function renderWindow(desktop: Desktop, project: Project | undefined, app: App) 
     onMotionEnd={desktop.finishMotion} onActivate={desktop.focusWindow}
     onClose={desktop.closeWindow} onMinimize={desktop.minimizeWindow} onMaximize={desktop.maximizeWindow}>
     {app.id === 'projects' && <ProjectWindowContent project={project} />}
-    {app.id === 'profile' && <Profile />}
+    {app.id === 'profile' && <ProfilePanel onProjects={desktop.launchWindow} onContact={desktop.launchWindow} />}
     {app.id === 'experience' && <ExperiencePanel />}
     {app.id === 'resume' && <Resume />}
     {app.id === 'contact' && <ContactPanel />}
@@ -222,7 +212,7 @@ export function DirectPortfolio() {
     </header>
     <div className="panel-body">
       {section === 'contact' ? <ContactPanel /> : section === 'about'
-        ? <Profile />
+        ? <ProfilePanel onProjects={openProjects} onContact={openContact} />
         : project ? <ProjectDetail project={project} /> : <Projects />}
     </div>
   </main>;

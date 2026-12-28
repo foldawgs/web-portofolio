@@ -50,11 +50,22 @@ export const projects: readonly Project[] = [
 ];
 
 export const portfolioOwner: {
+  name: string;
+  initials: string;
+  role: string;
   bio: string;
+  specialties: readonly string[];
+  isSample?: boolean;
+  portraitUrl?: string;
   email?: string;
   profileUrl?: string;
 } = {
-  bio: 'After Hours is an experimental portfolio built around an original 3D laptop and a quiet desk scene.',
+  name: 'Alex Morgan',
+  initials: 'AM',
+  role: 'Creative developer',
+  bio: 'I build responsive websites and interactive prototypes. My work explores how motion and 3D can make interfaces feel more intuitive.',
+  specialties: ['Creative coding', 'Frontend development', 'Interaction design'],
+  isSample: true,
 };
 
 export const contact = {
