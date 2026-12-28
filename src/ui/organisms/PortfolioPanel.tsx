@@ -17,6 +17,7 @@ import { ContactPanel } from './ContactPanel';
 import { DesktopSearch } from './DesktopSearch';
 import { DesktopCompanion } from '../molecules/DesktopCompanion';
 import resumeUrl from '../../assets/resume-template.pdf?url';
+import resumePreview from '../../assets/resume-preview.webp';
 
 
 
@@ -97,12 +98,18 @@ function ProjectWindowContent({ project }: { project?: Project }) {
 }
 
 function Resume() {
-  return <article className="panel-heading resume-content">
-    <h1>Resume</h1>
-    <p>Fillable PDF template</p>
-    <Button asChild>
-      <a href={resumeUrl} download="after-hours-resume-template.pdf">Download PDF <span aria-hidden="true">?</span></a>
-    </Button>
+  return <article className="resume-content">
+    <figure className="resume-preview">
+      <img src={resumePreview} alt="First page of the fillable resume template" width="408" height="528" />
+    </figure>
+    <div className="panel-heading">
+      <span className="sample-label">Fillable template · 1 page</span>
+      <h1>Resume</h1>
+      <p>A one-page summary of experience, selected projects, and skills.</p>
+      <Button asChild>
+        <a href={resumeUrl} download="after-hours-resume-template.pdf">Download PDF <span aria-hidden="true">↓</span></a>
+      </Button>
+    </div>
   </article>;
 }
 
