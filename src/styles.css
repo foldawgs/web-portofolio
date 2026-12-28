@@ -449,9 +449,12 @@ button { font: inherit; }
 .case-notes dd { margin: 0; color: var(--panel-muted); line-height: 1.6; }
 .case-folder-icon { position: relative; display: inline-block; width: 12px; height: 8px; border-radius: 2px; background: var(--panel-accent); margin-right: 6px; vertical-align: 2px; }
 .case-folder-icon::before { content: ""; position: absolute; width: 6px; height: 2px; left: 0; top: -1px; border-radius: 1px; background: inherit; }
-.contact-address { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 20px; }
+.contact-address { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 16px 0 14px; padding: 12px; border: 1px solid var(--panel-border); border-radius: 12px; background: var(--card); }
+.contact-email-icon { display: grid; place-items: center; width: 38px; height: 38px; flex: none; color: var(--panel-accent); background: var(--panel-active); border-radius: 9px; }
+.contact-email { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: .88rem; }
 .contact-address small { display: block; color: var(--panel-muted); }
-.contact-placeholder { color: var(--panel-muted); padding-block: 10px; }
+.contact-social { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--panel-border); border-radius: 8px; padding: 7px 9px; }
+.contact-placeholder { color: var(--panel-muted); }
 .contact-placeholder small { display: block; font-size: .72rem; }
 .panel-header .desktop-search-button { width: 34px; height: 34px; min-height: 34px; padding: 0; }
 .desktop-search-button .desktop-icon { width: 18px; height: 18px; }

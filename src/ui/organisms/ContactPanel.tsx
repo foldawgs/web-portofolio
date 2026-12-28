@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { contact, portfolioOwner } from '../../features/portfolio/content';
 import { Button } from '../atoms/Button';
+import { DesktopIcon } from '../atoms/DesktopIcon';
 
 function useCopyEmail(email: string) {
   const [status, setStatus] = useState('');
@@ -17,8 +18,8 @@ function useCopyEmail(email: string) {
 
 function renderContactLink(link: (typeof contact.links)[number]) {
   return link.url
-    ? <a key={link.label} href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>
-    : <span className="contact-placeholder" key={link.label}>{link.label} <small>Sample link</small></span>;
+    ? <a className="contact-social" key={link.label} href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>
+    : <span className="contact-social contact-placeholder" key={link.label}>{link.label} <small>Sample link</small></span>;
 }
 
 export function ContactPanel() {
@@ -26,12 +27,20 @@ export function ContactPanel() {
   const { status, copyEmail } = useCopyEmail(email);
   return <article className="panel-heading contact-card">
     <h1>Contact</h1>
-    <p>{contact.availability}</p>
+    <p className="contact-availability">{contact.availability}</p>
     <div className="contact-address">
-      {portfolioOwner.email ? <a href={`mailto:${email}`}>{email}</a> : <span>{email} <small>Sample email</small></span>}
+      <span className="contact-email-icon"><DesktopIcon icon="mail" /></span>
+      <div className="contact-email">
+        <small>{portfolioOwner.email ? 'Email' : 'Sample email'}</small>
+        {portfolioOwner.email ? <a href={`mailto:${email}`}>{email}</a> : <span>{email}</span>}
+      </div>
       <Button variant="outline" onClick={copyEmail}>Copy email</Button>
     </div>
-    <div className="panel-links">{contact.links.map(renderContactLink)}</div>
+    <div className="panel-links">
+      {contact.links.map(renderContactLink)}
+      {portfolioOwner.profileUrl &&
+        <a className="contact-social" href={portfolioOwner.profileUrl} target="_blank" rel="noopener noreferrer">Profile ↗</a>}
+    </div>
     <p role="status">{status}</p>
   </article>;
 }
