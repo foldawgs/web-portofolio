@@ -1,5 +1,14 @@
 # After Hours
 
-Interactive portfolio inside a 3D laptop.
+An interactive portfolio inside a 3D laptop. Open the laptop to browse projects, experience, the résumé, and contact information.
 
-Run `npm ci` and `npm run dev` to open the local preview. Use `npm test` to run the interaction tests and `npm run build` to create the production build.
+## Run locally
+
+```sh
+npm ci
+npm run dev
+```
+
+Run `npm test` for the interaction tests and `npm run build` for the production build.
+
+Edit the sample portfolio data in [content.ts](src/features/portfolio/content.ts). The Resume window uses [a fillable PDF template](src/assets/resume-template.pdf) and [its first-page preview](src/assets/resume-preview.webp).

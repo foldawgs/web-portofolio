@@ -1,7 +1,9 @@
 # 3D Laptop Portfolio
 
-**Status** — Draft for review  
-**Reference** — [Ida’s Gameboy](https://idas-gameboy.netlify.app/)  
+**Status** — Draft for review
+
+**Reference** — [Ida’s Gameboy](https://idas-gameboy.netlify.app/)
+
 **Primary audience** — Recruiters, prospective clients, and collaborators viewing the portfolio on desktop or mobile.
 
 ## Product goal
