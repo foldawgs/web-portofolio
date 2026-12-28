@@ -83,6 +83,7 @@ export const contact = {
 
 // Sample portfolio content. Replace these entries with your own experience.
 export const experience = {
+  isSample: true,
   roles: [
     {
       title: 'Creative Developer',

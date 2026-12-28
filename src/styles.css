@@ -406,15 +406,20 @@ button { font: inherit; }
 .panel-body { padding: clamp(15px, 2.4vw, 36px); overflow: auto; flex: 1; }
 .desktop-window .panel-body { min-height: 0; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--panel-muted) transparent; }
 .desktop-window .panel-body:focus-visible { outline-offset: -3px; }
-.experience-content { max-width: 690px; }
-.experience-content section + section { margin-top: 32px; }
+.experience-content { max-width: 840px; }
+.experience-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 20px; }
+.experience-sidebar { height: fit-content; padding: 15px; border: 1px solid var(--panel-border); border-radius: 12px; background: var(--card); }
+.experience-sidebar section + section { margin-top: 22px; }
 .experience-content h2 { font-size: 1rem; margin: 0 0 12px; }
 .experience-list { list-style: none; padding: 0; margin: 0; }
-.experience-entry { padding: 16px 0 18px; border-top: 1px solid var(--panel-border); }
-.experience-entry h3 { margin: 4px 0 2px; font-size: 1.15rem; }
-.experience-entry p { margin: 0; color: var(--panel-muted); }
+.experience-timeline { border-inline-start: 1px solid var(--panel-border); margin-inline-start: 4px; padding-inline-start: 14px; }
+.experience-entry { position: relative; padding: 0 0 20px; }
+.experience-entry::before { content: ""; position: absolute; inset-inline-start: -18.5px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--panel-accent); }
+.experience-role { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; }
+.experience-entry h3, .experience-education-entry h3 { margin: 0 0 3px; font-size: .96rem; }
+.experience-entry p, .experience-education-entry p { margin: 0; color: var(--panel-muted); font-size: .82rem; }
 .experience-entry .experience-period { color: var(--panel-accent); font-size: .78rem; font-weight: 750; }
-.experience-entry ul { padding-left: 19px; margin: 10px 0 0; line-height: 1.6; }
+.experience-entry ul { padding-left: 16px; margin: 7px 0 0; line-height: 1.5; font-size: .84rem; }
 .case-preview { margin: 0; min-width: 0; }
 .project-window-view { animation: project-view-enter 230ms cubic-bezier(.18,.72,.25,1) both; --case-offset: 9px; }
 .project-window-view[data-view="list"] { --case-offset: -9px; }
