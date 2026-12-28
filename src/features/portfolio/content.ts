@@ -8,6 +8,7 @@ export type Project = {
   role: string;
   decisions: string;
   outcome: string;
+  isSample?: boolean;
   screenshots?: readonly { url: string; alt: string }[];
   liveUrl?: string;
   sourceUrl?: string;
@@ -17,6 +18,7 @@ export const projects: readonly Project[] = [
   {
     slug: 'field-notes',
     name: 'Field Notes',
+    isSample: true,
     kind: 'Product design',
     summary: 'A quieter way to collect observations from the places you visit.',
     detail: 'A concept for a pocket field journal that organizes notes by place. The visual system uses a map grid and layered contours to tie the interface to the act of exploring.',
@@ -28,6 +30,7 @@ export const projects: readonly Project[] = [
   {
     slug: 'form-and-function',
     name: 'Form & Function',
+    isSample: true,
     kind: 'Creative development',
     summary: 'A small digital study in shape, motion, and interaction.',
     detail: 'An example interactive exhibit inspired by the way objects change when viewed from a new angle. The visual language pairs geometric studies with restrained typography.',
@@ -39,6 +42,7 @@ export const projects: readonly Project[] = [
   {
     slug: 'common-ground',
     name: 'Common Ground',
+    isSample: true,
     kind: 'Visual identity',
     summary: 'A friendly visual identity for a neighborhood gathering space.',
     detail: 'A fictional community space with an identity built around an open doorway. Warm colors and simple forms carry the concept through print and digital touchpoints.',

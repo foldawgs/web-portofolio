@@ -483,6 +483,9 @@ button { font: inherit; }
 .card { color: inherit; border: 1px solid var(--panel-border); border-radius: 10px; background: var(--card); }
 .project-card { overflow: hidden; display: block; text-decoration: none; }
 .project-card:hover { border-color: var(--panel-accent); }
+.project-card-image { width: 100%; aspect-ratio: 1.85; object-fit: cover; display: block; }
+.project-card .tools { gap: 4px; margin: 8px 0 0; }
+.project-card .badge { font-size: .68rem; padding: 3px 7px; }
 .project-card-copy { padding: 12px; }
 .project-card-copy > span { color: var(--panel-accent); font-size: 0.75rem; font-weight: 600; }
 .project-card h2 { font-size: clamp(15px, 1.7vw, 21px); margin: 4px 0 7px; letter-spacing: -0.035em; }
@@ -540,6 +543,7 @@ button { font: inherit; }
   .project-grid, .project-detail { grid-template-columns: 1fr; }
   .project-card { display: grid; grid-template-columns: 0.85fr 1fr; }
   .project-card .project-art { aspect-ratio: auto; min-height: 109px; }
+  .project-card-image { height: 100%; }
 }
 
 @media (max-width: 350px) {

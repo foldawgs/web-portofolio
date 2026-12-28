@@ -37,6 +37,7 @@ function ProjectDetail({ project }: { project: Project }) {
     <article className="project-detail">
       <div>
         <Button variant="ghost" onClick={openProjects} className="detail-back">← All projects</Button>
+        {project.isSample && <span className="sample-label">Sample case study</span>}
         <h1 id="portfolio-title" tabIndex={-1}>{project.name}</h1>
         <p>{project.detail}</p>
         <ul className="tools" aria-label="Disciplines">{project.tools.map(renderTool)}</ul>
